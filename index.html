@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Grid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-wrapper">
+    <div class="game-container" id="gameContainer">
+      <div id="startScreen" class="start-screen">
+        <h1 class="title">Neon Grid</h1>
+        <p id="sessionBestDisplay" class="start-screen-stat">Best this session: —</p>
+        <p id="lastScoreDisplay" class="start-screen-stat hidden">Last score: 0</p>
+        <button type="button" class="btn btn-start" id="startBtn">Start</button>
+      </div>
+      <div id="gameView" class="hidden">
+        <div id="celebrationOverlay" class="celebration-overlay hidden" aria-hidden="true">
+          <div id="celebrationParticles" class="celebration-particles"></div>
+        </div>
+        <h1 class="game-view-title">Neon Grid</h1>
+        <p class="score-display"><span id="playerNameDisplay"></span>Score: <span id="score">0</span></p>
+        <div class="level-complete-message hidden" id="levelCompleteMessage" aria-live="polite"></div>
+        <div class="grid-wrapper" id="gridWrapper">
+          <div class="grid" id="grid">
+            <button type="button" class="cell" data-cell="0" aria-label="Cell 1"></button>
+            <button type="button" class="cell" data-cell="1" aria-label="Cell 2"></button>
+            <button type="button" class="cell" data-cell="2" aria-label="Cell 3"></button>
+            <button type="button" class="cell" data-cell="3" aria-label="Cell 4"></button>
+            <button type="button" class="cell" data-cell="4" aria-label="Cell 5"></button>
+            <button type="button" class="cell" data-cell="5" aria-label="Cell 6"></button>
+            <button type="button" class="cell" data-cell="6" aria-label="Cell 7"></button>
+            <button type="button" class="cell" data-cell="7" aria-label="Cell 8"></button>
+            <button type="button" class="cell" data-cell="8" aria-label="Cell 9"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="nameModal" class="modal hidden" aria-labelledby="nameModalTitle" role="dialog" aria-modal="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2 id="nameModalTitle" class="modal-title">Enter your name</h2>
+        <input type="text" id="nameInput" class="modal-input" placeholder="Your name" autocomplete="name" />
+        <button type="button" class="btn modal-btn" id="nameSubmitBtn">Play</button>
+      </div>
+    </div>
+  </main>
+  <audio id="bgMusic" loop preload="auto" aria-label="Background music">
+    <source src="audio/background.mp3" type="audio/mpeg">
+  </audio>
+  <script src="game.js"></script>
+</body>
+</html>
